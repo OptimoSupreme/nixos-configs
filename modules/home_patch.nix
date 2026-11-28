@@ -12,7 +12,6 @@ let
     "com.usebottles.bottles"
     "org.localsend.localsend_app"
     "app.drey.Warp"
-    "org.freecad.FreeCAD"
     "org.gimp.GIMP"
   ];
 in
@@ -23,7 +22,9 @@ in
   networking.hosts."10.0.1.2" = [ "morgoth" ];
 
   ## Flatpaks
+  environment.etc."flatpak/remotes.d/ladybird.flatpakrepo".source = ../assets/ladybird.flatpakrepo; # not on Flathub
   systemd.services.flatpak-apps.script = ''
     flatpak install --system --noninteractive --assumeyes flathub ${lib.escapeShellArgs flatpaks}
+    flatpak install --system --noninteractive --assumeyes ladybird org.ladybird.Ladybird
   '';
 }
