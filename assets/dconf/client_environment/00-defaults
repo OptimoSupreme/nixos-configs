@@ -95,7 +95,7 @@ pipelines={'pipeline_default': {'name': <'Default'>, 'effects': <[<{'type': <'du
 blur-original-panel=true
 
 [org/gnome/shell/extensions/blur-my-shell/appfolder]
-style-dialogs=2
+style-dialogs=3
 pipeline='pipeline_soft'
 
 [org/gnome/shell/extensions/blur-my-shell/dash-to-dock]
