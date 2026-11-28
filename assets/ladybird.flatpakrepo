@@ -1,0 +1,8 @@
+[Flatpak Repo]
+Title=Ladybird
+Url=https://flatpak.ladybird.org/repo/
+Homepage=https://ladybird.org
+Comment=Ladybird, a truly independent web browser
+Icon=https://flatpak.ladybird.org/ladybird.svg
+DefaultBranch=stable
+GPGKey=mDMEautPJRYJKwYBBAHaRw8BAQdAt/rmt5fOquYPXrjTiPaNmaWXeG2xkj4WjjAEF1EP67S0G0xhZHliaXJkIEZsYXRwYWsgcmVwb3NpdG9yeYivBBMWCgBXFiEElDbt2KMjAq1bm8gP2UGptTxEhJYFAmrsbFMbFIAAAAAABAAObWFudTIsMi41KzEuMTIsMCwzAhsDBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJENlBqbU8RISWqqIA/3cNWn3aHNQjTY9wDPUnSncfqZsBuebb2NZh9borxhOYAP4o0hwUZiIstc8X5iTWh5z1YRGkd0qDtBerck3u52jeAA==
