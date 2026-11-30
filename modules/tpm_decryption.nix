@@ -30,7 +30,8 @@ let
       # A policy this boot no longer satisfies cannot be rewritten in place
       if ! systemctl restart systemd-pcrlock-make-policy.service; then
         echo "The pcrlock policy does not match this boot (Secure Boot or firmware changed): replacing it"
-        ${config.systemd.package}/lib/systemd/systemd-pcrlock remove-policy
+        # Fails on a replaced TPM (no NV index to delete) but still removes the policy file
+        ${config.systemd.package}/lib/systemd/systemd-pcrlock remove-policy || true
         systemctl restart systemd-pcrlock-make-policy.service
       fi
     ''
