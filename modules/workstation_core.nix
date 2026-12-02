@@ -47,7 +47,7 @@ in
   ## Hardware
   hardware.enableRedistributableFirmware = lib.mkDefault true;
 
-  ## Boot Splash
+  ## Boot
   boot = {
     tmp.cleanOnBoot = lib.mkDefault true;
     consoleLogLevel = lib.mkDefault 3;
@@ -147,11 +147,11 @@ in
     gnome-console
     epiphany
     yelp
+    gnome-user-docs
     snapshot
     seahorse
   ];
-  # Hide CUPS web UI icon
-  environment.extraSetup = "rm -f $out/share/applications/cups.desktop";
+  environment.extraSetup = "rm -f $out/share/applications/cups.desktop"; # CUPS web UI icon
   documentation.nixos.enable = lib.mkDefault false;
 
   ## Fonts
