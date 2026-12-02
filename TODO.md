@@ -80,6 +80,45 @@ Done when: nothing in either repo says steam-maintenance, gollum and smeagol
 are updated from the new cache with one System Update plugin, and the old
 cache is deleted.
 
+## 4. Replace OnlyOffice, GIMP and FreeCAD with the Craft apps
+
+Move to the Rust "Craft" suite from ArtCraft (https://github.com/storytold)
+and drop the apps it replaces, with two app grid folders: one for the office
+suite and one for the other creative tools.
+
+- Office folder, for everyone: WordCraft, GridCraft (spreadsheets) and
+  DeckCraft (slides) in place of `onlyoffice-desktopeditors` in
+  `modules/workstation_core.nix`, so client hosts get it too.
+- Creative folder, Justin's machines only: PhotoCraft in place of the GIMP
+  Flatpak in `modules/home_patch.nix`, and SolidCraft in place of FreeCAD,
+  which no module installs any more.
+
+To work out:
+
+- How to install and update them; undecided. On 2026-12-02 nixpkgs 26.11
+  and unstable both had `wordcraft` 0.18.1, `deckcraft` 0.18.1, `gridcraft`
+  0.19.1, `photocraft` 0.23.1 and `cadcraft` 0.6.2, and no `solidcraft` or
+  launcher. Upstream WordCraft was at 0.19.1, a week old, so nixpkgs was one
+  release behind. Watch for a few weeks how far unstable trails upstream and
+  whether 26.11 gets the bumps at all; a stable branch usually freezes a
+  0.x app. If it does, the choices are the unstable package, upstream's own
+  flake or Flatpak if it has one, or the Craft launcher, which updates
+  outside Nix. SolidCraft needs one of the last three either way.
+- SolidCraft is a community app from Tangency Labs, not part of the
+  storytold organisation, which is why it sits apart from the others. The
+  suite's own CADCraft does 2D drawings (DXF, DWG); SolidCraft does solids
+  (STEP, STL). Decide whether one or both go in.
+- Whether the office apps are ready. WordCraft, GridCraft, DeckCraft and
+  CADCraft were all listed as in development on 2026-12-02; open real .docx
+  and .xlsx files before OnlyOffice goes.
+- The folders and positions in all three app grid keyfiles under
+  `assets/dconf/`, which name `onlyoffice-desktopeditors.desktop` and
+  `org.gimp.GIMP.desktop` today.
+
+Done when: OnlyOffice and GIMP are gone from the modules and keyfiles, the
+Craft apps open from their two folders on every registered desktop host, and
+anything not yet good enough to switch to is listed here with the reason.
+
 #### Waiting on upstream ####
 
 Items that cannot be finished yet, or that are a heads-up for a future
