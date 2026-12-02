@@ -27,19 +27,19 @@ let
       done
     '';
   };
-  # blurMyShell is a workaround: drop it and assets/blur-my-shell-metadata.json once nixpkgs ships 76+
-  blurMyShell = pkgs.gnomeExtensions.blur-my-shell.overrideAttrs {
-    version = "78"; # 73+ keep windows opaque in the overview, 76+ fix GPU memory leaks
-    src = pkgs.fetchzip {
-      url = "https://extensions.gnome.org/extension-data/blur-my-shellaunetx.v78.shell-extension.zip";
-      hash = "sha256-HlaJCzOdjs7L/36tr54SEvulyqynNm0teatftZlpM+8=";
-      stripRoot = false;
-      postFetch = "cp ${../assets/blur-my-shell-metadata.json} $out/metadata.json"; # EGO rewrites it in place
-    };
-  };
-  # screencastExtraFeature from unstable: stable's 7 shells out to gst-inspect-1.0, which is not on PATH
-  screencastExtraFeature =
-    inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.gnomeExtensions.screencast-extra-feature;
+  # allowGnome51 is a workaround: Impatience and PiP on Top list GNOME 50 as their newest
+  # shell-version, so GNOME 51 refuses to load them. It adds 51 to metadata.json and changes
+  # no code. Drop it once gnomeExtensions.impatience and gnomeExtensions.pip-on-top list 51.
+  allowGnome51 =
+    extension:
+    pkgs.runCommand "${extension.name}-gnome51" { nativeBuildInputs = [ pkgs.jq ]; } ''
+      cp -r ${extension} $out
+      chmod -R u+w $out
+      for metadata in $out/share/gnome-shell/extensions/*/metadata.json; do
+        jq '."shell-version" += ["51"]' "$metadata" > metadata.json
+        mv metadata.json "$metadata"
+      done
+    '';
 in
 {
   imports = [ inputs.nix-index-database.nixosModules.nix-index ];
@@ -57,7 +57,6 @@ in
   boot = {
     tmp.cleanOnBoot = lib.mkDefault true;
     consoleLogLevel = lib.mkDefault 3;
-    initrd.verbose = lib.mkDefault false;
     kernelParams = [
       "quiet"
       "udev.log_level=3"
@@ -135,7 +134,7 @@ in
 
   ## Faster Shutdown
   systemd.settings.Manager.DefaultTimeoutStopSec = lib.mkDefault "45s";
-  systemd.user.extraConfig = "DefaultTimeoutStopSec=45s";
+  systemd.user.settings.Manager.DefaultTimeoutStopSec = lib.mkDefault "45s";
 
   ## Wayland for Electron and Chromium apps
   environment.sessionVariables.NIXOS_OZONE_WL = lib.mkDefault "1";
@@ -194,12 +193,12 @@ in
     sticky-notes
     resources
     gnomeExtensions.appindicator
-    blurMyShell
+    gnomeExtensions.blur-my-shell
     gnomeExtensions.caffeine
     gnomeExtensions.dash-to-panel
-    gnome50Extensions."impatience@gfxmonk.net" # gnomeExtensions.impatience is stuck on GNOME 45-49
-    gnomeExtensions.pip-on-top
-    screencastExtraFeature # desktop and mic audio in the built-in screen recorder
+    (allowGnome51 gnomeExtensions.impatience)
+    (allowGnome51 gnomeExtensions.pip-on-top)
+    gnomeExtensions.screencast-extra-feature # desktop and mic audio in the built-in screen recorder
   ];
 
   ## Flatpak with Flathub

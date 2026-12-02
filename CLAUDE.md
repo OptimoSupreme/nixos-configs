@@ -10,7 +10,7 @@ secret, and no IPs, passwords, or tokens belong here.
 ## Layout
 
 - `flake.nix` registers hosts with `mkHost ./hosts/<group>/<name>`. Jovian/Steam
-  hosts use `mkHostOn nixpkgs-unstable`; everything else tracks `nixos-26.05`.
+  hosts use `mkHostOn nixpkgs-unstable`; everything else tracks `nixos-26.11`.
   The attribute name must equal `networking.hostName`. Board quirks come
   from the `nixos-hardware` input, imported first under `## Select Modules`
   (see `balrog`).

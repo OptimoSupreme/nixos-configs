@@ -23,7 +23,7 @@ Hosts with resources to spare import it; low-spec hosts leave it out.
 
 Candidates to move:
 
-- Blur my Shell: `blurMyShell`.
+- Blur my Shell: `gnomeExtensions.blur-my-shell`.
 - File indexing: localsearch and tinysparql. The GNOME module enables both,
   so leaving out a module is not enough: core has to turn them off and
   `desktop_luxuries.nix` back on. Check what still needs them, since the
@@ -45,8 +45,7 @@ To work out:
   same change: balrog, nazgul, saruman, emily-laptop, jeff-laptop, wormtongue
   and `hosts/workstation_template.nix`. `installer/default.nix` needs a
   decision too.
-- Update the Blur my Shell point under 26.11 below and the module list in
-  `CLAUDE.md`.
+- Update the module list in `CLAUDE.md`.
 
 Done when: idle memory and GPU load are compared with and without the module
 on low-spec hardware, and the module is in use or rejected here with the
@@ -86,45 +85,21 @@ cache is deleted.
 Items that cannot be finished yet, or that are a heads-up for a future
 change. Nothing to do until the named event happens.
 
-## 1. Drop the impatience workaround once its nixpkgs backport reaches nixos-26.05
+## 1. Drop the GNOME 51 metadata patch from Impatience and PiP on Top
 
-The fix is on nixpkgs master; the fleet waits on the release-26.05 backport
-and the weekly lock bump that follows the merge.
+NixOS 26.11 ships GNOME 51, and both extensions declare support only up to
+GNOME 50, so the shell would refuse to load them. `allowGnome51` in
+`modules/workstation_core.nix` rebuilds each with 51 added to
+`shell-version`. PiP on Top's own fix is the same one-line metadata change
+(merged upstream 2026-11-13, not yet on extensions.gnome.org); Impatience
+upstream stops at "add gnome 50". Release branches rarely get extension
+updates, so this may wait for 27.05.
 
-- Impatience: `modules/workstation_core.nix` uses
-  `gnome50Extensions."impatience@gfxmonk.net"` because the manual package
-  on 26.05 stops at GNOME 49. Switch back to `gnomeExtensions.impatience`
-  and drop the comment once https://github.com/NixOS/nixpkgs/pull/573338 is
-  merged.
+Done when: `gnomeExtensions.impatience` and `gnomeExtensions.pip-on-top` in
+`flake.lock`'s nixpkgs both list 51, `allowGnome51` is gone, and every
+registered desktop host evaluates.
 
-Done when: the line is gone and every registered desktop host evaluates.
-
-## 2. Expect changes at the NixOS 26.11 bump
-
-Four things the 26.11 upgrade will bring that touch this repo:
-
-- GDM 51 no longer allows fingerprint-only login; fingerprint becomes
-  re-authentication only. The fprintd hosts will behave differently at the
-  login screen.
-- Fedora 45 and GNOME OS replace gnome-keyring with oo7 as the Secrets
-  Service. nixpkgs has the packages but no NixOS module yet; check whether
-  26.11 wires it into the GNOME module and whether anything (CAC, Chromium
-  NSS database) notices.
-- Blur my Shell: `blurMyShell` in `modules/workstation_core.nix` pins version 78 from
-  extensions.gnome.org because 26.05 ships 72, which flickers blurred windows
-  in the overview (fixed in 73) and predates the GPU memory leak fixes in 76.
-  Release branches never get extension updates, so this waits for 26.11.
-  Replace it with
-  `gnomeExtensions.blur-my-shell` and delete `assets/blur-my-shell-metadata.json`
-  once `gnomeExtensions.blur-my-shell.version` is 76 or more.
-- Scripted stage 1 is gone on unstable, and `boot.initrd.verbose` with it;
-  setting it is now an assertion failure (`gollum` already hit this). Drop
-  the line from `modules/workstation_core.nix` when the workstations move.
-
-Done when: the fleet is on 26.11 and all four points are checked off or
-reworked.
-
-## 3. Lift the 4-generation cap on measured boot hosts
+## 2. Lift the 4-generation cap on measured boot hosts
 
 `secure_boot.nix` sets `boot.lanzaboote.configurationLimit = 4` on measured
 boot hosts because the lanzaboote module asserts it. systemd-pcrlock puts
@@ -140,7 +115,7 @@ limit, the `configurationLimit` line in `secure_boot.nix` is deleted so
 measured hosts fall back to `boot.loader.systemd-boot.configurationLimit`
 like every other host, and nazgul and emily-laptop evaluate.
 
-## 4. Drop gollum's HDMI FRL flag once kernel 7.4 turns it on by default
+## 3. Drop gollum's HDMI FRL flag once kernel 7.4 turns it on by default
 
 `hosts/appliances/gollum/default.nix` passes `amdgpu.dcfeaturemask=0x402` so
 the RX 6600 can drive the TV at 4K120 over HDMI 2.1 Fixed Rate Link. Linux
@@ -157,43 +132,39 @@ it, so leaving it is a small liability).
   this has never been tried on gollum.
 
 Done when: the flag is gone, gollum evaluates, and 4K120 (with VRR if the
-TV has it) works from a cold boot. Item 7 (the HPO VPG/AFMT kernel patch) is
+TV has it) works from a cold boot. Item 6 (the HPO VPG/AFMT kernel patch) is
 separate: FRL carried no InfoFrames or audio on this GPU until that patch,
 and the flag alone does not fix it.
 
-## 5. Drop the screencast audio extension once GNOME records audio itself
+## 4. Drop the screencast audio extension once GNOME records audio itself
 
 The built-in screen recorder is video only. `modules/workstation_core.nix`
-installs `screencast.extra.feature@wissle.me` (from nixpkgs-unstable, since
-26.05 ships version 7) and both dconf keyfiles enable it, which adds Desktop
+installs `screencast.extra.feature@wissle.me` and both dconf keyfiles enable
+it, which adds Desktop
 and Mic toggles to the screenshot UI by passing the screencast service a
 pipeline with a `pulsesrc` monitor branch. Upstream tracks native audio in
 https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/5524, open with no merge
-request attached. In the meantime, at the 26.11 bump, check whether
-`gnomeExtensions.screencast-extra-feature.version` is 8 or more and switch
-the unstable pull back to the stable package if so.
+request attached.
 
 Done when: the GNOME release in `flake.lock` records desktop audio from the
-screenshot UI on its own, the `screencastExtraFeature` lines and the UUID in
+screenshot UI on its own, the `screencast-extra-feature` line and the UUID in
 `assets/dconf/personal_environment/00-defaults` and
 `assets/dconf/client_environment/00-defaults` are gone, and every registered
 desktop host evaluates.
 
-## 6. Check microfetch has the P/E core fix at the 26.11 bump
+## 5. Get the microfetch P/E core fix onto 26.11
 
-microfetch 1.1.0 (on 26.05) and 1.2.0 (on unstable) report the thread count
-as the CPU core count. https://github.com/NotAShelf/microfetch/pull/112
-counts P and E cores instead; it merged 2026-10-30 and ships in v1.2.1 and
-later. Stable never takes version bumps, so nothing to do until the fleet
-moves to 26.11. At that point check that `microfetch.version` on
-release-26.11 is 1.2.1 or more. If it is not, ask for a nixpkgs backport
-first; if that is refused, override `microfetch` in
+microfetch 1.2.0 (on 26.11 and unstable) reports the thread count as the CPU
+core count. https://github.com/NotAShelf/microfetch/pull/112 counts P and E
+cores instead; it merged 2026-10-30 and ships in v1.2.1 and later. nixpkgs
+master is still on 1.2.0, so it needs a bump there first, then a
+release-26.11 backport. If the backport is refused, override `microfetch` in
 `modules/workstation_core.nix` the way `work_patch.nix` does for freerdp.
 
 Done when: `microfetch` on the registered desktop hosts prints the core
 count, from the stable package with no override.
 
-## 7. Drop gollum's HPO VPG/AFMT kernel patch once upstream has the fix
+## 6. Drop gollum's HPO VPG/AFMT kernel patch once upstream has the fix
 
 On DCN 3.0.2 (the RX 6600) amdgpu wires the HDMI FRL stream encoder to the
 DIG5 block's packet generator and audio formatter instead of the HPO's own,
