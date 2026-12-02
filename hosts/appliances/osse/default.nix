@@ -91,8 +91,8 @@ in
   ## mDNS
   services.avahi = {
     enable = true;
-    publish.enable = true;
-    publish.addresses = true;
+    settings.publish.disable-publishing = false;
+    settings.publish.publish-addresses = true;
   };
 
   ## Timezone (a boat crosses time zones)
