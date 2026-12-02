@@ -2,9 +2,9 @@
 
 One flake for every NixOS machine I run or manage. Each host is a directory,
 shared behaviour is a module, and the hosts keep themselves current: every
-registered machine pulls this repo's `main` from GitHub once a day and stages
-the result for its next boot (the Steam machines update from a tile in Steam
-instead). Nothing in here is secret; passwords, WiFi
+registered machine pulls this repo's `main` from GitHub daily or weekly and
+stages the result for its next boot (the Steam machines update from a tile in
+Steam instead). Nothing in here is secret; passwords, WiFi
 profiles and per-box data stay on the machines.
 
 ## Layout
@@ -31,12 +31,13 @@ installer/       the live ISO, and the manual for installing a machine
   follow [installer/README.md](installer/README.md). It covers Calamares,
   handing the machine to the repo, Secure Boot, TPM unlock and updates.
 - **Rebuild by hand**:
-  `sudo nixos-rebuild switch --flake path:$HOME/nixos-configs#<host>`.
+  `sudo nixos-rebuild switch --flake path:$HOME/git/nixos-configs#<host>`.
   The `path:` prefix avoids git ownership errors and includes untracked files.
 - **Test a branch on a machine** before merging:
   `sudo nixos-rebuild test --flake github:OptimoSupreme/nixos-configs/<branch>#<host>`.
-  The daily upgrade pulls `main` back over it within a day; the Steam hosts
-  have no timer, so put them back on `main` by hand.
+  The upgrade pulls `main` back over it within a day, or by Sunday on a
+  `wake.nix` host; the Steam hosts have no timer, so put them back on `main`
+  by hand.
 - **Updates**: `flake.lock` is bumped weekly by a GitHub Action that first
   checks every host still evaluates. Pushes to main and pull requests marked
   ready for review run the same checks plus `nixfmt`.

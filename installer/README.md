@@ -25,8 +25,8 @@ WiFi.
 ## 2. Create the host
 
 ```bash
-nix-shell -p git --run 'git clone https://github.com/OptimoSupreme/nixos-configs.git ~/nixos-configs'
-cd ~/nixos-configs
+nix-shell -p git --run 'git clone https://github.com/OptimoSupreme/nixos-configs.git ~/git/nixos-configs'
+cd ~/git/nixos-configs
 mkdir hosts/<group>/<name>
 cp hosts/workstation_template.nix hosts/<group>/<name>/default.nix
 cp /etc/nixos/hardware-configuration.nix hosts/<group>/<name>/
@@ -75,7 +75,7 @@ hostname:
 Then stage the new system and reboot into it:
 
 ```bash
-sudo nixos-rebuild boot --flake path:$HOME/nixos-configs#<name>
+sudo nixos-rebuild boot --flake path:$HOME/git/nixos-configs#<name>
 sudo systemctl reboot
 ```
 
@@ -135,6 +135,6 @@ first pull from the host:
 sudo systemctl start nixos-upgrade.service && journalctl -u nixos-upgrade -f
 ```
 
-Done. `sudo nixos-rebuild switch --flake path:$HOME/nixos-configs#<name>`
+Done. `sudo nixos-rebuild switch --flake path:$HOME/git/nixos-configs#<name>`
 applies a repo change right away, and the boot menu holds the last
 generations to roll back to.

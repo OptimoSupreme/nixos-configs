@@ -91,9 +91,10 @@ NixOS 26.11 ships GNOME 51, and both extensions declare support only up to
 GNOME 50, so the shell would refuse to load them. `allowGnome51` in
 `modules/workstation_core.nix` rebuilds each with 51 added to
 `shell-version`. PiP on Top's own fix is the same one-line metadata change
-(merged upstream 2026-11-13, not yet on extensions.gnome.org); Impatience
-upstream stops at "add gnome 50". Release branches rarely get extension
-updates, so this may wait for 27.05.
+(merged upstream 2026-11-13, not yet on extensions.gnome.org); Impatience's
+is https://github.com/timbertson/gnome-shell-impatience/pull/43, open since
+2026-09-26. Release branches rarely get extension updates, so this may wait
+for 27.05.
 
 Done when: `gnomeExtensions.impatience` and `gnomeExtensions.pip-on-top` in
 `flake.lock`'s nixpkgs both list 51, `allowGnome51` is gone, and every
@@ -108,12 +109,14 @@ most 8 digests, and lanzaboote 1.2 covers a bootloader update in the policy,
 so PCR 4 holds 2 loader variants times 4 generations. The cap is only on
 boot entries; the 5 store generations the maintenance modules keep are
 independent and stay as is. Upstream fix: https://github.com/systemd/systemd/pull/43982
-(PolicyOR tree) for https://github.com/systemd/systemd/issues/41526.
+(PolicyOR tree) for https://github.com/systemd/systemd/issues/41526, merged
+2026-11-03 for v263. The wait is now for a nixpkgs with systemd 263 and a
+lanzaboote release that drops the assertion.
 
 Done when: the lanzaboote release in `flake.lock` no longer asserts the
 limit, the `configurationLimit` line in `secure_boot.nix` is deleted so
 measured hosts fall back to `boot.loader.systemd-boot.configurationLimit`
-like every other host, and nazgul and emily-laptop evaluate.
+like every other host, and balrog, nazgul and emily-laptop evaluate.
 
 ## 3. Drop gollum's HDMI FRL flag once kernel 7.4 turns it on by default
 
@@ -159,7 +162,7 @@ core count. https://github.com/NotAShelf/microfetch/pull/112 counts P and E
 cores instead; it merged 2026-10-30 and ships in v1.2.1 and later. nixpkgs
 master is still on 1.2.0, so it needs a bump there first, then a
 release-26.11 backport. If the backport is refused, override `microfetch` in
-`modules/workstation_core.nix` the way `work_patch.nix` does for freerdp.
+`modules/workstation_core.nix`.
 
 Done when: `microfetch` on the registered desktop hosts prints the core
 count, from the stable package with no override.
@@ -189,3 +192,25 @@ https://lore.kernel.org/amd-gfx/20261103143248.59765-1-jward92@gmail.com/
 Done when: gollum's `linuxPackages_latest` contains the fix, the
 `boot.kernelPatches` block and the patch file are deleted, gollum evaluates,
 and 4K120 still shows HDR10 with audio.
+
+## 7. Switch the Secret Service to oo7 when the GNOME module does
+
+GNOME 51 and Fedora 45 moved from gnome-keyring to oo7. 26.11 has
+`services.oo7`, but the nixpkgs GNOME module still enables gnome-keyring, so
+the fleet runs that. Doing it by hand means a change in
+`modules/workstation_core.nix` and a keyring migration per user, so wait for
+the module.
+
+Done when: the GNOME module in `flake.lock`'s nixpkgs enables oo7, every
+desktop host evaluates to it, and each user's keyring has come across.
+
+## 8. Refresh the DoD certificate bundle when a new one is published
+
+`assets/cac/DoD_PKI_bundle.pem` is the v5.14 PKCS#7 bundle (2025-02-19)
+minus four certificates that have expired, and v5.14 was still the published
+one on 2026-12-02. `DOD DERILITY CA-1` expires 2027-01-20 and `DOD ID CA-63`
+2027-04-07, so a newer bundle is due. It is
+`unclass-certificates_pkcs7_DoD.zip` on the DoD Cyber Exchange PKI/PKE page.
+
+Done when: the file is regenerated from a bundle newer than v5.14 and
+balrog and nazgul evaluate.

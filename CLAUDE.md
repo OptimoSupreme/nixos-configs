@@ -5,7 +5,7 @@ the two Steam machines runs `system.autoUpgrade` against
 `github:OptimoSupreme/nixos-configs` main daily or weekly, and gollum and smeagol
 move when Justin accepts an update from the System Update tile, so **a merge
 to main is a fleet rollout.** The repo is public: nothing in it may be
-secret, and no IPs, passwords, or tokens belong here.
+secret, and no public IPs, passwords, or tokens belong here.
 
 ## Layout
 
@@ -37,8 +37,8 @@ secret, and no IPs, passwords, or tokens belong here.
   and `personal_environment.nix` (Justin's) each import it and add their own
   differences. A host imports exactly one of the two environments, never
   `workstation_core.nix` directly. `home_patch.nix` (home apps, the home
-  server) and `work_patch.nix` (CAC, Chromium, Slack, Zoom) each layer on
-  `personal_environment.nix`; a personal host imports one or both. The work
+  server) and `work_patch.nix` (CAC, Chromium, Slack, Zoom, Azure Virtual
+  Desktop) each layer on `personal_environment.nix`; a personal host imports one or both. The work
   dconf keyfile lays the app grid out as two pages, work then home, and GNOME
   shows a page only when something on it is installed, so the same keyfile
   serves work-only and work-plus-home hosts. Appliances and servers import
@@ -138,7 +138,7 @@ Use `path:` rather than `git+file:` so untracked files count.
 ## Testing on a real host
 
 ```
-sudo nixos-rebuild test   --flake path:$HOME/nixos-configs#<host>   # until reboot
+sudo nixos-rebuild test   --flake path:$HOME/git/nixos-configs#<host>   # until reboot
 sudo nixos-rebuild switch --flake github:OptimoSupreme/nixos-configs/<branch>#<host>
 ```
 

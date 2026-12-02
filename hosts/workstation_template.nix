@@ -18,7 +18,7 @@
     # ../../../modules/client_environment.nix       # Client user environment
     # ../../../modules/personal_environment.nix     # Personal user environment (add home_patch, work_patch or both)
     # ../../../modules/home_patch.nix               # Home apps (Discord, Steam, Spotify, LocalSend, GIMP, ...) and the home server
-    # ../../../modules/work_patch.nix               # CAC, Chromium, Slack, Zoom
+    # ../../../modules/work_patch.nix               # CAC, Chromium, Slack, Zoom, Azure Virtual Desktop
   ];
 
   ## GPU (choose one; a nixos-hardware board module may already set early KMS)
