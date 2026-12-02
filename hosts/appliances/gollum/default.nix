@@ -19,6 +19,7 @@
   ## Boot
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 10;
+  boot.loader.systemd-boot.bootCounting.enable = true; # skip a generation that fails to boot
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 0;
 
@@ -65,7 +66,7 @@
     ];
   };
 
-  ## Audio
+  ## Audio: PipeWire comes from Jovian's Steam module
   security.rtkit.enable = true;
 
   ## SSH: the only way in, always on
