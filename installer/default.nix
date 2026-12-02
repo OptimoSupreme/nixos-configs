@@ -20,7 +20,6 @@
   ## Kernel: LTS with ZFS by default, latest stable as a boot entry
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages;
   isoImage.configurationName = lib.mkDefault "(LTS kernel)";
-  boot.zfs.forceImportRoot = false;
   specialisation.latest-kernel.configuration = {
     boot.kernelPackages = pkgs.linuxPackages_latest;
     boot.supportedFilesystems.zfs = false;
@@ -65,5 +64,5 @@
     "flakes"
   ];
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
