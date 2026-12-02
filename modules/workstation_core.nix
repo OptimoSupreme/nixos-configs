@@ -45,13 +45,7 @@ in
   imports = [ inputs.nix-index-database.nixosModules.nix-index ];
 
   ## Hardware
-  hardware = {
-    sane = {
-      enable = lib.mkDefault true;
-      extraBackends = [ pkgs.sane-airscan ];
-    };
-    enableRedistributableFirmware = lib.mkDefault true;
-  };
+  hardware.enableRedistributableFirmware = lib.mkDefault true;
 
   ## Boot Splash
   boot = {
@@ -81,12 +75,6 @@ in
   services = {
     displayManager.gdm.enable = lib.mkDefault true;
     desktopManager.gnome.enable = lib.mkDefault true;
-    pipewire = {
-      enable = lib.mkDefault true;
-      alsa.enable = lib.mkDefault true;
-      pulse.enable = lib.mkDefault true;
-    };
-    printing.enable = lib.mkDefault true;
     ipp-usb.enable = lib.mkDefault true;
     avahi.nssmdns4 = lib.mkDefault true;
     resolved.enable = lib.mkDefault true;

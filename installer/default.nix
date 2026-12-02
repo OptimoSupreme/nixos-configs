@@ -27,13 +27,6 @@
     isoImage.configurationName = "(latest kernel)";
   };
 
-  ## Swap
-  zramSwap = {
-    enable = true;
-    memoryMax = 8 * 1024 * 1024 * 1024;
-    priority = 1;
-  };
-
   ## Networking
   networking.hostName = "installer";
 

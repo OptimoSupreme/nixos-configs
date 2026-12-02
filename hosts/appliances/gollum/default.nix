@@ -67,11 +67,6 @@
 
   ## Audio
   security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    pulse.enable = true;
-  };
 
   ## SSH: the only way in, always on
   services.openssh = {
@@ -90,10 +85,7 @@
   programs.steam.extraCompatPackages = [ pkgs.proton-ge-bin ];
 
   ## Decky Loader (plugins run as the Steam user: Steamcord keeps a Discord session per user)
-  jovian.decky-loader = {
-    enable = true;
-    user = "justin";
-  };
+  jovian.decky-loader.user = "justin";
   # Decky injects through Steam's CEF debug port; Jovian leaves enabling it to the user
   environment.etc."jovian/gamescope-session/pre-start".text = ''
     ${pkgs.coreutils}/bin/touch "$HOME/.local/share/Steam/.cef-enable-remote-debugging" || true
