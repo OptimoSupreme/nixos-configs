@@ -32,6 +32,9 @@ in
     flatpak install --system --noninteractive --assumeyes ladybird org.ladybird.Ladybird
   '';
 
+  ## No update prompts from SolidCraft
+  environment.etc."solidcraft/policy.json".text = builtins.toJSON { CheckForUpdates = 0; };
+
   ## Packages
   environment.systemPackages = with pkgs; [
     photocraft
