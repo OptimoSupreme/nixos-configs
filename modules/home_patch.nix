@@ -1,6 +1,11 @@
 #### Home Patch ####
 
-{ lib, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   flatpaks = [
@@ -12,7 +17,6 @@ let
     "com.usebottles.bottles"
     "org.localsend.localsend_app"
     "app.drey.Warp"
-    "org.gimp.GIMP"
   ];
 in
 {
@@ -27,4 +31,11 @@ in
     flatpak install --system --noninteractive --assumeyes flathub ${lib.escapeShellArgs flatpaks}
     flatpak install --system --noninteractive --assumeyes ladybird org.ladybird.Ladybird
   '';
+
+  ## Packages
+  environment.systemPackages = with pkgs; [
+    photocraft
+    vectorcraft
+    inputs.nixpkgs-unstable.legacyPackages.${stdenv.hostPlatform.system}.solidcraft # not in 26.11 yet; switch to pkgs.solidcraft once it is
+  ];
 }
