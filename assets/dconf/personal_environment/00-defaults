@@ -37,7 +37,7 @@ apps=['org.gnome.DiskUtility.desktop', 'org.gnome.baobab.desktop', 'btrfs-assist
 
 [org/gnome/desktop/app-folders/folders/Productivity]
 name='Productivity'
-apps=['ai.storyteller.wordcraft.desktop', 'ai.storyteller.deckcraft.desktop', 'ai.storyteller.gridcraft.desktop', 'ai.storyteller.photocraft.desktop', 'io.tangencylabs.solidcraft.desktop', 'ai.storyteller.vectorcraft.desktop']
+apps=['ai.storyteller.wordcraft.desktop', 'ai.storyteller.deckcraft.desktop', 'ai.storyteller.gridcraft.desktop', 'ai.storyteller.photocraft.desktop', 'ai.storyteller.vectorcraft.desktop', 'io.tangencylabs.solidcraft.desktop']
 
 [org/gnome/shell/app-switcher]
 current-workspace-only=true
