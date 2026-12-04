@@ -17,7 +17,7 @@
     # ../../../modules/secure_boot.nix              # Lanzaboote (the UEFI lines below stay as the fallback)
     # ../../../modules/client_environment.nix       # Client user environment
     # ../../../modules/personal_environment.nix     # Personal user environment (add home_patch, work_patch or both)
-    # ../../../modules/home_patch.nix               # Home apps (Discord, Steam, Spotify, LocalSend, GIMP, ...) and the home server
+    # ../../../modules/home_patch.nix               # Home apps (Discord, Steam, Spotify, LocalSend, PhotoCraft, ...)
     # ../../../modules/work_patch.nix               # CAC, Chromium, Slack, Zoom, Azure Virtual Desktop
     # ../../../modules/low_spec.nix                 # Blur my Shell off, opaque panel (slow or missing GPU)
   ];

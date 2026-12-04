@@ -43,45 +43,6 @@ Done when: nothing in either repo says steam-maintenance, gollum and smeagol
 are updated from the new cache with one System Update plugin, and the old
 cache is deleted.
 
-## 3. Replace OnlyOffice, GIMP and FreeCAD with the Craft apps
-
-Move to the Rust "Craft" suite from ArtCraft (https://github.com/storytold)
-and drop the apps it replaces, with two app grid folders: one for the office
-suite and one for the other creative tools.
-
-- Office folder, for everyone: WordCraft, GridCraft (spreadsheets) and
-  DeckCraft (slides) in place of `onlyoffice-desktopeditors` in
-  `modules/workstation_core.nix`, so client hosts get it too.
-- Creative folder, Justin's machines only: PhotoCraft in place of the GIMP
-  Flatpak in `modules/home_patch.nix`, and SolidCraft in place of FreeCAD,
-  which no module installs any more.
-
-To work out:
-
-- How to install and update them; undecided. On 2026-12-02 nixpkgs 26.11
-  and unstable both had `wordcraft` 0.18.1, `deckcraft` 0.18.1, `gridcraft`
-  0.19.1, `photocraft` 0.23.1 and `cadcraft` 0.6.2, and no `solidcraft` or
-  launcher. Upstream WordCraft was at 0.19.1, a week old, so nixpkgs was one
-  release behind. Watch for a few weeks how far unstable trails upstream and
-  whether 26.11 gets the bumps at all; a stable branch usually freezes a
-  0.x app. If it does, the choices are the unstable package, upstream's own
-  flake or Flatpak if it has one, or the Craft launcher, which updates
-  outside Nix. SolidCraft needs one of the last three either way.
-- SolidCraft is a community app from Tangency Labs, not part of the
-  storytold organisation, which is why it sits apart from the others. The
-  suite's own CADCraft does 2D drawings (DXF, DWG); SolidCraft does solids
-  (STEP, STL). Decide whether one or both go in.
-- Whether the office apps are ready. WordCraft, GridCraft, DeckCraft and
-  CADCraft were all listed as in development on 2026-12-02; open real .docx
-  and .xlsx files before OnlyOffice goes.
-- The folders and positions in all three app grid keyfiles under
-  `assets/dconf/`, which name `onlyoffice-desktopeditors.desktop` and
-  `org.gimp.GIMP.desktop` today.
-
-Done when: OnlyOffice and GIMP are gone from the modules and keyfiles, the
-Craft apps open from their two folders on every registered desktop host, and
-anything not yet good enough to switch to is listed here with the reason.
-
 #### Waiting on upstream ####
 
 Items that cannot be finished yet, or that are a heads-up for a future
@@ -217,24 +178,17 @@ one on 2026-12-02. `DOD DERILITY CA-1` expires 2027-01-20 and `DOD ID CA-63`
 Done when: the file is regenerated from a bundle newer than v5.14 and
 balrog and nazgul evaluate.
 
-## 9. Check for native aarch64 builds of Slack, Zoom and OnlyOffice
+## 9. Check for native aarch64 builds of Slack and Zoom
 
-`wormtongue` goes without all three because none has an aarch64 build where
-the fleet gets it. `modules/work_patch.nix` installs the Slack and Zoom
-flatpaks on x86_64 only, and `modules/workstation_core.nix` does the same
-for `onlyoffice-desktopeditors`. Until then Slack and Zoom run in the browser
-on the Mac. Look again every few months, and at each NixOS release bump:
+`wormtongue` goes without both because neither has an aarch64 build on
+Flathub, so `modules/work_patch.nix` installs the two flatpaks on x86_64
+only. Until then they run in the browser on the Mac. Look again every few
+months, and at each NixOS release bump: `arches` in
+https://flathub.org/api/v2/summary/com.slack.Slack and
+https://flathub.org/api/v2/summary/us.zoom.Zoom lists `aarch64`.
 
-- Slack and Zoom: `arches` in
-  https://flathub.org/api/v2/summary/com.slack.Slack and
-  https://flathub.org/api/v2/summary/us.zoom.Zoom lists `aarch64`.
-- OnlyOffice: `onlyoffice-desktopeditors.meta.platforms` in nixpkgs includes
-  `aarch64-linux`. Flathub already has an aarch64 build, deliberately not
-  used: open item 4 replaces the office suite. When it does, drop this point
-  and check the replacement builds for aarch64.
-
-Done when: each `isx86_64` guard is removed because the app has a native
-build, or the app has left the fleet.
+Done when: the `isx86_64` guard is removed because both apps have a native
+build, or the apps have left the fleet.
 
 ## 10. Turn Blur my Shell back on for wormtongue once the M3 Pro has a GPU driver
 
@@ -246,3 +200,13 @@ progress reports.
 
 Done when: the Mac has hardware acceleration (`glxinfo -B` no longer says
 llvmpipe) and the `low_spec.nix` import is deleted.
+
+## 11. Take SolidCraft from 26.11 once it is there
+
+`modules/home_patch.nix` installs `solidcraft` from the `nixpkgs-unstable`
+input because 26.11 did not have it on 2026-12-04 (unstable had 0.52.0). It
+is the only workstation package that comes from unstable.
+
+Done when: `solidcraft` exists in `flake.lock`'s nixpkgs, the line is plain
+`solidcraft`, `inputs` is dropped from the module's arguments if nothing
+else uses it, and balrog, nazgul and saruman evaluate.
