@@ -276,10 +276,10 @@ build, or the app has left the fleet.
 ## 10. Turn Blur my Shell back on for wormtongue once the M3 Pro has a GPU driver
 
 The desktop on `wormtongue` renders on the CPU, so
-`hosts/workstations/wormtongue/default.nix` lists `blur-my-shell@aunetx` in
-`disabled-extensions`. Watch the GPU row for the M3 Pro on
+`hosts/workstations/wormtongue/default.nix` imports `modules/low_spec.nix`,
+which turns the extension off and makes the panel opaque. Watch the GPU row for the M3 Pro on
 https://asahilinux.org/docs/platform/feature-support/m3/ and the Asahi
 progress reports.
 
 Done when: the Mac has hardware acceleration (`glxinfo -B` no longer says
-llvmpipe) and the `disabled-extensions` block is deleted.
+llvmpipe) and the `low_spec.nix` import is deleted.

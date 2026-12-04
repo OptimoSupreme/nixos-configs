@@ -36,7 +36,11 @@ secret, and no public IPs, passwords, or tokens belong here.
   without the reboot) or `jovian.nix` (user-driven updates; pulls in the
   `steam-maintenance` flake input). The three stand alone and never import
   each other; what they share is repeated on purpose, so a change to one
-  means checking the other two. `workstation_core.nix` is the shared workstation configuration;
+  means checking the other two. `low_spec.nix` is for a workstation with a
+  slow or missing GPU: it switches off the desktop extras that machine cannot
+  afford (Blur my Shell today, and the panel transparency that only looks
+  right with it), through a dconf database ahead of the environment keyfiles.
+  `workstation_core.nix` is the shared workstation configuration;
   `client_environment.nix` (client machines)
   and `personal_environment.nix` (Justin's) each import it and add their own
   differences. A host imports exactly one of the two environments, never
