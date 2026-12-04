@@ -172,22 +172,24 @@ in
   };
 
   ## Packages
-  environment.systemPackages = with pkgs; [
-    kdePackages.breeze
-    microfetch
-    unzip
-    ptyxis
-    onlyoffice-desktopeditors
-    sticky-notes
-    resources
-    gnomeExtensions.appindicator
-    gnomeExtensions.blur-my-shell
-    gnomeExtensions.caffeine
-    gnomeExtensions.dash-to-panel
-    (allowGnome51 gnomeExtensions.impatience)
-    (allowGnome51 gnomeExtensions.pip-on-top)
-    gnomeExtensions.screencast-extra-feature # desktop and mic audio in the built-in screen recorder
-  ];
+  environment.systemPackages =
+    with pkgs;
+    [
+      kdePackages.breeze
+      microfetch
+      unzip
+      ptyxis
+      sticky-notes
+      resources
+      gnomeExtensions.appindicator
+      gnomeExtensions.blur-my-shell
+      gnomeExtensions.caffeine
+      gnomeExtensions.dash-to-panel
+      (allowGnome51 gnomeExtensions.impatience)
+      (allowGnome51 gnomeExtensions.pip-on-top)
+      gnomeExtensions.screencast-extra-feature # desktop and mic audio in the built-in screen recorder
+    ]
+    ++ lib.optional stdenv.hostPlatform.isx86_64 onlyoffice-desktopeditors; # no aarch64 build
 
   ## Flatpak with Flathub
   services.flatpak.enable = lib.mkDefault true;
