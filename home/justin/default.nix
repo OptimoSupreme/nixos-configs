@@ -84,6 +84,7 @@ in
         ## Editing
         "files.autoSave" = "onFocusChange";
         "editor.formatOnSave" = true;
+        "editor.inlayHints.enabled" = "off"; # nixd's inline package versions
         "[nix]"."editor.defaultFormatter" = "jnoortheen.nix-ide";
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "nixd";
