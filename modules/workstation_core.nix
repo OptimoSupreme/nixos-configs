@@ -127,6 +127,22 @@ in
   ## Wayland for Electron and Chromium apps
   environment.sessionVariables.NIXOS_OZONE_WL = lib.mkDefault "1";
 
+  ## No update prompts from the Craft apps
+  environment.sessionVariables.CRAFT_VERSIONS_FILE = lib.mkDefault (
+    pkgs.writeText "craft-versions.json" (
+      builtins.toJSON {
+        # a pinned app skips its own update check
+        apps = {
+          wordcraft.Pinned = "nixpkgs";
+          gridcraft.Pinned = "nixpkgs";
+          deckcraft.Pinned = "nixpkgs";
+          photocraft.Pinned = "nixpkgs";
+          vectorcraft.Pinned = "nixpkgs";
+        };
+      }
+    )
+  );
+
   ## SSH installed, started manually
   services.openssh.enable = lib.mkDefault true;
   systemd.services.sshd.wantedBy = lib.mkForce [ ];
