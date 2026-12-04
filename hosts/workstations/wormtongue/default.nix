@@ -58,5 +58,5 @@
   ## Work Git Identity
   home-manager.users.justin.programs.git.settings.user.email = "justin.ward@elastic.co";
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
