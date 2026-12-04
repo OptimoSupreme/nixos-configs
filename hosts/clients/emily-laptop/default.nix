@@ -12,6 +12,7 @@
     ../../../modules/tpm_decryption.nix
     ../../../modules/secure_boot.nix
     ../../../modules/client_environment.nix
+    ../../../modules/low_spec.nix
   ];
 
   ## GPU: AMD

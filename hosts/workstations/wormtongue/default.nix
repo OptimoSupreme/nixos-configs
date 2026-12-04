@@ -13,6 +13,7 @@
     ../../../modules/firefox.nix
     ../../../modules/personal_environment.nix
     ../../../modules/work_patch.nix
+    ../../../modules/low_spec.nix # until the M3 Pro has a GPU driver (TODO.md)
   ];
 
   ## Apple Silicon (M3 Pro; no GPU driver yet, so the desktop renders on the CPU)
@@ -43,8 +44,6 @@
   programs.dconf.profiles.user.databases = lib.mkOrder 100 [
     {
       settings = {
-        # Blur my Shell off until the M3 Pro has a GPU driver (TODO.md)
-        "org/gnome/shell".disabled-extensions = [ "blur-my-shell@aunetx" ];
         # Panel as tall as the notch, clock out from under it
         "org/gnome/shell/extensions/dash-to-panel" = {
           panel-sizes = ''{"0":32}'';
