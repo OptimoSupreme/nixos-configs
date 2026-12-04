@@ -26,6 +26,10 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    apple-silicon = {
+      url = "github:nix-community/nixos-apple-silicon";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     steam-maintenance = {
       url = "github:OptimoSupreme/steam-maintenance";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -56,7 +60,7 @@
         balrog = mkHost ./hosts/workstations/balrog;
         nazgul = mkHost ./hosts/workstations/nazgul;
         saruman = mkHost ./hosts/workstations/saruman;
-        # wormtongue = mkHost ./hosts/workstations/wormtongue; # waiting on the laptop
+        wormtongue = mkHost ./hosts/workstations/wormtongue;
 
         ## Clients
         emily-laptop = mkHost ./hosts/clients/emily-laptop;

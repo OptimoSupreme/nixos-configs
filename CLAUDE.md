@@ -19,7 +19,11 @@ secret, and no public IPs, passwords, or tokens belong here.
   `hardware-configuration.nix`. `workstations/` are Justin's desktops and
   laptops; `clients/` are machines he manages for other people. Client hosts
   import `client_environment.nix` and are named `<owner>-<kind>`
-  (`jeff-laptop`); Justin's hosts get names of their own.
+  (`jeff-laptop`); Justin's hosts get names of their own. `wormtongue`, the
+  work MacBook, is the only aarch64 host: its `hardware-configuration.nix`
+  sets the platform and the `apple-silicon` input supplies the Asahi kernel
+  and boot chain, so a package a shared module adds must exist for aarch64 or
+  be guarded with `isx86_64`.
   Hosts commented out of `flake.nix` are not currently deployed (some may
   have been before); they are debt, not dead. Keep them in mind when
   changing modules they import.
