@@ -253,3 +253,33 @@ one on 2026-12-02. `DOD DERILITY CA-1` expires 2027-01-20 and `DOD ID CA-63`
 
 Done when: the file is regenerated from a bundle newer than v5.14 and
 balrog and nazgul evaluate.
+
+## 9. Check for native aarch64 builds of Slack, Zoom and OnlyOffice
+
+`wormtongue` goes without all three because none has an aarch64 build where
+the fleet gets it. `modules/work_patch.nix` installs the Slack and Zoom
+flatpaks on x86_64 only, and `modules/workstation_core.nix` does the same
+for `onlyoffice-desktopeditors`. Until then Slack and Zoom run in the browser
+on the Mac. Look again every few months, and at each NixOS release bump:
+
+- Slack and Zoom: `arches` in
+  https://flathub.org/api/v2/summary/com.slack.Slack and
+  https://flathub.org/api/v2/summary/us.zoom.Zoom lists `aarch64`.
+- OnlyOffice: `onlyoffice-desktopeditors.meta.platforms` in nixpkgs includes
+  `aarch64-linux`. Flathub already has an aarch64 build, deliberately not
+  used: open item 4 replaces the office suite. When it does, drop this point
+  and check the replacement builds for aarch64.
+
+Done when: each `isx86_64` guard is removed because the app has a native
+build, or the app has left the fleet.
+
+## 10. Turn Blur my Shell back on for wormtongue once the M3 Pro has a GPU driver
+
+The desktop on `wormtongue` renders on the CPU, so
+`hosts/workstations/wormtongue/default.nix` lists `blur-my-shell@aunetx` in
+`disabled-extensions`. Watch the GPU row for the M3 Pro on
+https://asahilinux.org/docs/platform/feature-support/m3/ and the Asahi
+progress reports.
+
+Done when: the Mac has hardware acceleration (`glxinfo -B` no longer says
+llvmpipe) and the `disabled-extensions` block is deleted.

@@ -155,9 +155,12 @@ in
     ++ avdLaunchers;
 
   ## Flatpaks
-  systemd.services.flatpak-apps.script = lib.mkAfter ''
-    flatpak install --system --noninteractive --assumeyes flathub com.slack.Slack us.zoom.Zoom
-  '';
+  # Flathub builds Slack and Zoom for x86_64 only
+  systemd.services.flatpak-apps.script = lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 (
+    lib.mkAfter ''
+      flatpak install --system --noninteractive --assumeyes flathub com.slack.Slack us.zoom.Zoom
+    ''
+  );
 
   ## dconf (work apps on page one, home_patch apps on page two)
   programs.dconf.profiles.user.databases = lib.mkBefore [
