@@ -23,6 +23,7 @@
   ## Boot
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 10;
+  boot.loader.systemd-boot.bootCounting.enable = true; # skip a generation that fails to boot
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 0;
 
@@ -81,10 +82,7 @@
   programs.steam.extraCompatPackages = [ pkgs.proton-ge-bin ];
 
   ## Decky Loader (plugins run as the Steam user: Steamcord keeps a Discord session per user)
-  jovian.decky-loader = {
-    enable = true;
-    user = "justin";
-  };
+  jovian.decky-loader.user = "justin";
   # Decky injects through Steam's CEF debug port; Jovian leaves enabling it to the user
   environment.etc."jovian/gamescope-session/pre-start".text = ''
     ${pkgs.coreutils}/bin/touch "$HOME/.local/share/Steam/.cef-enable-remote-debugging" || true

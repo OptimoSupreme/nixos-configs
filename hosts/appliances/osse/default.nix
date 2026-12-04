@@ -60,6 +60,7 @@ in
   ## Boot
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 10;
+  boot.loader.systemd-boot.bootCounting.enable = true; # skip a generation that fails to boot
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 0;
 
@@ -91,8 +92,8 @@ in
   ## mDNS
   services.avahi = {
     enable = true;
-    publish.enable = true;
-    publish.addresses = true;
+    settings.publish.disable-publishing = false;
+    settings.publish.publish-addresses = true;
   };
 
   ## Timezone (a boat crosses time zones)

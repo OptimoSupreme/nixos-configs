@@ -9,13 +9,17 @@ Run it with: "Read audits/AUDIT.md and do what it says."
   the repo. The report goes to `audits/<YYYY-MM-DD>-report.md` (today's
   date); it is the record of what the audit found and is edited later only
   to correct an inaccuracy, with a dated correction note on the finding.
+  When asked to audit an unmerged branch, write the files uncommitted on
+  that branch and give its name and commit in the report's first paragraph.
 - The working list goes to `audits/<YYYY-MM-DD>-actions.md`: the same
   findings, same numbers, no baseline or summary, each with a status line
   that starts as **Open**. Justin works from it. Items are never removed;
   as he decides or lands them the status changes in place to **Done** with
   the commit ids that made the change, **Kept** when the report said to
   leave something alone and he agreed, **Waiting** on a named upstream
-  event, or **Declined**, with a few words on why when he gave one. An
+  event, or **Declined**, with a few words on why when he gave one. A
+  Waiting item must name the `TODO.md` entry that tracks it; the list can
+  then be settled, and the archived status is not updated again. An
   agent making a fix in response to an audit updates the list in the same
   change. Once an item is settled its text may be trimmed to the title and
   status, since the report holds the detail.
@@ -48,7 +52,7 @@ Run it with: "Read audits/AUDIT.md and do what it says."
 
 ## What to look for
 
-Walk every `.nix` file under `flake.nix`, `hosts/`, `modules/` and
+Walk every `.nix` file under `flake.nix`, `hosts/`, `modules/`, `home/` and
 `installer/`, every file under `assets/`, the GitHub workflows under
 `.github/`, and every Markdown file in the repo, including this one and
 the earlier audits. For each, ask the questions below.
@@ -62,6 +66,9 @@ hardware module from `nixos-hardware` already loads, a service a desktop
 module now enables, a `lib.mkDefault` whose default is now the same as the
 module's own. Also flag any option that is deprecated, renamed or
 scheduled for removal in the pinned nixpkgs or the next stable release.
+Evaluate the hosts commented out of `flake.nix` as well, with a stub
+`hardware-configuration.nix` where one is missing, and report any warning.
+CI does not see them.
 
 Prove every "now the default" claim before reporting it: record
 `config.system.build.toplevel.drvPath` for every registered host, remove the
@@ -69,6 +76,13 @@ line, and confirm the path is unchanged on every host. If it moves, diff the
 two derivations (`nix-diff`) and say what changed. A setting that is the
 default on most hosts but not on one (the installer ISO has X enabled, Jovian
 sets its own zram) is not redundant; report it as such or drop it.
+
+Evaluate one host per `nix eval` process, only the hosts that import the
+file, a few at a time, inside `systemd-run --user --scope -p MemoryMax=...`.
+One process evaluating every host uses several GB, and a dozen at once
+exhausted memory on balrog during the 2026-12-02 audit. A line that reads
+`inputs.self.rev` looks redundant under `path:` because the value is null
+there; check those by reading the module.
 
 ### 2. Workarounds and temporary fixes
 
@@ -177,7 +191,8 @@ this order, and the same findings copied into
 picking.
 
 1. **Summary**: a few lines on the overall state and the handful of findings
-   worth acting on first.
+   worth acting on first, preceded by a Baseline paragraph giving the pinned
+   nixpkgs revisions and the versions the findings were checked against.
 2. **Now the default**: findings from section 1.
 3. **Workarounds**: findings from section 2, each with "still needed",
    "removable" or "unknown".
