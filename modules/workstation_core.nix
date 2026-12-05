@@ -143,6 +143,11 @@ in
     )
   );
 
+  ## No Discord button in WordCraft
+  systemd.user.tmpfiles.rules = [
+    ''f %h/.config/wordcraft/ui.json - - - - {"showDiscord":false}''
+  ];
+
   ## SSH installed, started manually
   services.openssh.enable = lib.mkDefault true;
   systemd.services.sshd.wantedBy = lib.mkForce [ ];
