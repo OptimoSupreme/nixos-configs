@@ -14,12 +14,16 @@ let
     runtimeInputs = [
       config.systemd.package
       pkgs.coreutils
-    ]
-    ++ lib.optional config.networking.networkmanager.enable pkgs.networkmanager;
+      pkgs.curl
+    ];
     text = ''
       scheduled=0
       [ "$(date +%u%H)" = 703 ] && scheduled=1 # a catch-up run must not reboot
-      ${lib.optionalString config.networking.networkmanager.enable "nm-online --quiet --timeout 120 || true"}
+      # the link is still down for a few seconds after a resume
+      for _ in $(seq 60); do
+        curl --silent --head --output /dev/null --max-time 5 https://api.github.com && break
+        sleep 5
+      done
       status=0
       for unit in nixos-upgrade nix-gc nix-optimise; do
         systemctl start "$unit.service" || status=1
@@ -50,6 +54,7 @@ in
       enable = lib.mkDefault true;
       flake = lib.mkDefault "github:OptimoSupreme/nixos-configs";
       operation = lib.mkDefault "boot";
+      upgrade = lib.mkDefault false; # no channels to update
     };
     systemd.timers.nixos-upgrade.enable = false; # only the weekly window runs it
 

@@ -24,6 +24,7 @@ in
       enable = lib.mkDefault true;
       flake = lib.mkDefault "github:OptimoSupreme/nixos-configs";
       operation = lib.mkDefault "boot";
+      upgrade = lib.mkDefault false; # no channels to update
       dates = lib.mkDefault "10:00";
       randomizedDelaySec = lib.mkDefault "20m";
     };
