@@ -36,9 +36,13 @@ in
   environment.etc."solidcraft/policy.json".text = builtins.toJSON { CheckForUpdates = 0; };
 
   ## Packages
-  environment.systemPackages = with pkgs; [
-    photocraft
-    vectorcraft
-    inputs.nixpkgs-unstable.legacyPackages.${stdenv.hostPlatform.system}.solidcraft # not in 26.11 yet; switch to pkgs.solidcraft once it is
-  ];
+  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "wowup-cf";
+  environment.systemPackages =
+    with pkgs;
+    [
+      photocraft
+      vectorcraft
+      inputs.nixpkgs-unstable.legacyPackages.${stdenv.hostPlatform.system}.solidcraft # not in 26.11 yet; switch to pkgs.solidcraft once it is
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isx86_64 [ wowup-cf ]; # x86_64 AppImage
 }
