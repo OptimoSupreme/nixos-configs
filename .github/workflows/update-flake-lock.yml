@@ -4,7 +4,7 @@ name: update-flake-lock
 
 on:
   schedule:
-    - cron: "0 4 * * 0" # weekly, Sunday 04:00 UTC
+    - cron: "17 12 * * 6" # Saturday 12:17 UTC; runs start hours late and must land before the Sunday 03:00 pull
   workflow_dispatch:
 
 permissions:
