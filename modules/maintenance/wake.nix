@@ -50,6 +50,7 @@ in
       enable = lib.mkDefault true;
       flake = lib.mkDefault "github:OptimoSupreme/nixos-configs";
       operation = lib.mkDefault "boot";
+      upgrade = lib.mkDefault false; # no channels to update
     };
     systemd.timers.nixos-upgrade.enable = false; # only the weekly window runs it
 
