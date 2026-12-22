@@ -18,6 +18,9 @@ let
     "org.localsend.localsend_app"
     "app.drey.Warp"
   ];
+
+  # 26.11 has 2.25.5, whose icon is blurry; switch to pkgs.wowup-cf once it has 2.26.0
+  wowup-cf = pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/wo/wowup-cf/package.nix" { };
 in
 {
   ## Networking
