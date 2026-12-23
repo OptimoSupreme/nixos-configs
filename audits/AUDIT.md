@@ -11,18 +11,35 @@ Run it with: "Read audits/AUDIT.md and do what it says."
   to correct an inaccuracy, with a dated correction note on the finding.
   When asked to audit an unmerged branch, write the files uncommitted on
   that branch and give its name and commit in the report's first paragraph.
-- The working list goes to `audits/<YYYY-MM-DD>-actions.md`: the same
-  findings, same numbers, no baseline or summary, each with a status line
-  that starts as **Open**. Justin works from it. Items are never removed;
-  as he decides or lands them the status changes in place to **Done** with
-  the commit ids that made the change, **Kept** when the report said to
-  leave something alone and he agreed, **Waiting** on a named upstream
-  event, or **Declined**, with a few words on why when he gave one. A
-  Waiting item must name the `TODO.md` entry that tracks it; the list can
-  then be settled, and the archived status is not updated again. An
-  agent making a fix in response to an audit updates the list in the same
-  change. Once an item is settled its text may be trimmed to the title and
-  status, since the report holds the detail.
+- The working list goes to `audits/<YYYY-MM-DD>-actions.md`. Justin works
+  from it, so it holds only the findings that ask for a change or a
+  decision, under their report numbers (gaps are expected), with no
+  baseline or summary. A finding that asks for nothing stays in the report
+  alone: a workaround, override or patch that is still needed, or a
+  suspicion with nothing for Justin to check.
+- The list has two sections, each in report-number order:
+  1. **Ready to apply**: findings with one obvious fix that should not need
+     a decision. The report recommends a single change, it is not a matter
+     of taste, and it does not alter what any host does: a line proven
+     redundant by an unchanged `drvPath`, a typo, a dead reference, a doc
+     that disagrees with the code, a comment or format fix. Justin should be
+     able to read the section and say "do all of these".
+  2. **Needs a decision**: everything else that is actionable. The report
+     offers options, the change is a matter of taste or a project, it
+     changes behaviour on a host, or it needs something checked on real
+     hardware first.
+  When unsure which section a finding belongs in, use the second.
+- Each item has a status line that starts as **Open**. Items are never
+  removed; as Justin decides or lands them the status changes in place to
+  **Done** with the commit ids that made the change, **Waiting** on a named
+  upstream event, or **Declined**, with a few words on why when he gave
+  one. A Waiting item must name the `TODO.md` entry that tracks it; the
+  list can then be settled, and the archived status is not updated again.
+  An agent making a fix in response to an audit updates the list in the
+  same change. Once an item is settled its text may be trimmed to the title
+  and status, since the report holds the detail. Lists from before
+  2026-12-23 carry every finding under the report's own sections and use
+  **Kept** for the ones the report said to leave alone.
 - The action list's first heading ends with `: open` while any item is
   Open, then `: settled <YYYY-MM-DD>`, so a reader knows at a glance
   whether anything is left. Whichever agent marks it settled also moves
@@ -185,10 +202,10 @@ this file yourself.
 ## Report format
 
 One report at `audits/<YYYY-MM-DD>-report.md` with these sections, in
-this order, and the same findings copied into
-`audits/<YYYY-MM-DD>-actions.md` without the summary, each marked
-**Open**. Number every finding so Justin can refer to it by number when
-picking.
+this order. Number every finding so Justin can refer to it by number when
+picking. The actionable findings are then copied into
+`audits/<YYYY-MM-DD>-actions.md` under the same numbers, sorted into its
+two sections as the ground rules describe, each marked **Open**.
 
 1. **Summary**: a few lines on the overall state and the handful of findings
    worth acting on first, preceded by a Baseline paragraph giving the pinned
@@ -211,5 +228,6 @@ Each finding: a one-line title, then three labelled parts: **What changed**
 (the one change to make, or the options with one recommended, and which
 hosts it touches), and **Why**. Keep each to a short paragraph. Do not pad;
 a finding that is only a style nit can be one line. Leave out anything you
-confirmed is still correct; the report lists decisions to make, not checks
-that passed.
+confirmed is still correct and that nobody would question: the report
+lists what was found, not checks that passed. A workaround that is still
+needed is a finding for the report, though not for the action list.
